@@ -177,14 +177,38 @@ Aluno
 - Containerização opcional do MySQL com Docker Compose para ambiente de desenvolvimento.
 
 
-# 12. Autor
+# 12. Resposta - Exercício 10
+Após compreender a diferença entre container e volume, execute:
+
+```bash
+docker compose down -v
+```
+
+Suba novamente:
+
+```bash
+docker compose up -d
+```
+
+Verifique o que aconteceu com:  
+Tabela  
+Dados  
+Banco
+
+Explique o resultado.
+
+## Resposta:
+A tabela e os dados foram apagados. O comando docker compose down -v remove os volumes que armazenam os dados. O banco também perde os dados que estavam guardados no volume, mas assim que o comando docker compose up -d é executado, o banco é recriado, porém como não existe mais o volume, ele não tem mais os dados que tinha antes.
+
+
+# 13. Autor
 
 **Nome:** Lara Peddinghausen  
 **Turma:** ADS 2024.2N  
 **Unidade Curricular:** Programação Web 2
 
 
-# 13. Licença e Uso Acadêmico
+# 14. Licença e Uso Acadêmico
 
 Projeto desenvolvido para fins acadêmicos e de aprendizado na disciplina de Programação Web 2.
 
