@@ -25,19 +25,30 @@ Esta API foi desenvolvida para controlar informações de alunos em um ambiente 
 - JavaScript
 - Nodemon
 - Docker Compose
+- MySQL
+- mysql2
 
 
 # 4. Arquitetura e Organização do Projeto
 
 ```bash
-.
+api-rest/
+│
+├── node_modules/
+├── src/
+│   ├── database/
+│   │   └── pool.js
+│   ├── app.js
+│   └── server.js
+│
+├── .env
+├── .env.example
+├── .gitignore
 ├── docker-compose.yml
 ├── package.json
-├── server.js
-├── src/
-│   └── app.js
-├── README.md
-└── node_modules/
+├── package-lock.json
+└── README.md
+
 ```
 
 Descrição resumida:
@@ -77,10 +88,29 @@ cd express_bd
 npm install
 ```
 
+## 6.4 Configure as variáveis de ambiente:
+
+Copie o arquivo `.env.example` para `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Configure os valores de ```DB_USER``` e ```DB_PASSWORD```.
 
 # 7. Execução do Projeto
 
-## Ambiente de desenvolvimento
+## Banco de dados com Docker
+
+Para subir o MySQL localmente:
+
+```bash
+docker compose up -d
+```
+
+## Executando a aplicação
+
+Modo de desenvolvimento:
 
 ```bash
 npm run dev
@@ -175,6 +205,7 @@ Aluno
 - Manipulação de dados em memória para estudo de CRUD;
 - Estrutura simples para entendimento de rotas, requisições e respostas HTTP;
 - Containerização opcional do MySQL com Docker Compose para ambiente de desenvolvimento.
+- Para testes rápidos dos endpoints, é possível utilizar arquivos de requisições HTTP dentro do projeto, facilitando a execução de chamadas GET, POST, PUT e DELETE diretamente pelo editor.
 
 
 # 12. Resposta - Exercício 10
