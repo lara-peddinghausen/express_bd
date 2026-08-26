@@ -1,12 +1,12 @@
 # API REST com Express
 **API REST para gestão de alunos**
 
-API RESTful desenvolvida para gerenciar uma lista de alunos em memória, permitindo cadastrar, consultar, atualizar e excluir registros por meio de endpoints HTTP.
+API RESTful desenvolvida para gerenciar alunos em um banco de dados MySQL, permitindo cadastrar, consultar, atualizar e excluir registros por meio de endpoints HTTP.
 
 
 # 1. Descrição
 
-Esta API foi desenvolvida para controlar informações de alunos em um ambiente de estudo, com foco em operações básicas de CRUD. Ela é utilizada para demonstrar o funcionamento de uma API REST utilizando Node.js e Express, com respostas em JSON e rotas organizadas para cada operação.
+Esta API foi desenvolvida para controlar informações de alunos em um ambiente de estudo, com foco em operações básicas de CRUD. Ela demonstra o funcionamento de uma API REST utilizando Node.js, Express e MySQL, com respostas em JSON, conexão por pool e rotas organizadas por responsabilidade.
 
 
 # 2. Funcionalidades
@@ -34,13 +34,19 @@ Esta API foi desenvolvida para controlar informações de alunos em um ambiente 
 ```bash
 api-rest/
 │
-├── node_modules/
 ├── src/
 │   ├── database/
 │   │   └── pool.js
+│   ├── controllers/
+│   │   └── AlunoController.js
+│   ├── repositories/
+│   │   └── AlunoRepository.js
+│   ├── routes/
+│   │   └── alunos.routes.js
 │   ├── app.js
 │   └── server.js
 │
+├── bruno/
 ├── .env
 ├── .env.example
 ├── .gitignore
@@ -53,8 +59,13 @@ api-rest/
 
 Descrição resumida:
 
-- `server.js` — inicializa o servidor da aplicação;
-- `src/app.js` — contém todas as rotas e a lógica da API;
+- `src/server.js` — testa a conexão com o MySQL e inicializa o servidor;
+- `src/app.js` — configura o Express e registra as rotas da aplicação;
+- `src/controllers/AlunoController.js` — recebe as requisições e define as respostas HTTP;
+- `src/repositories/AlunoRepository.js` — executa as operações de persistência no MySQL;
+- `src/routes/alunos.routes.js` — define as rotas CRUD de alunos;
+- `src/database/pool.js` — configura o pool de conexões com o banco de dados;
+- `bruno/` — contém requisições para testar os endpoints;
 - `docker-compose.yml` — configura o ambiente MySQL local;
 - `package.json` — define scripts e dependências do projeto.
 
@@ -119,7 +130,7 @@ npm run dev
 ## Execução direta
 
 ```bash
-node server.js
+node src/server.js
 ```
 
 Após iniciar a aplicação, o servidor ficará disponível em:
@@ -152,17 +163,18 @@ Content-Type: application/json
 
 ```json
 {
-  "id": 5,
   "nome": "Ana",
   "curso": "ADS"
 }
 ```
 
-## Exemplo de resposta
+## Exemplo de resposta do cadastro
 
 ```json
 {
-  "message": "Aluno cadastrado com sucesso!"
+  "id": 5,
+  "nome": "Ana",
+  "curso": "ADS"
 }
 ```
 
@@ -202,9 +214,9 @@ Aluno
 # 11. Extras — Programação Web 2
 
 - API REST desenvolvida com Express e Node.js;
-- Manipulação de dados em memória para estudo de CRUD;
+- Persistência de dados em MySQL para estudo de CRUD;
 - Estrutura simples para entendimento de rotas, requisições e respostas HTTP;
-- Containerização opcional do MySQL com Docker Compose para ambiente de desenvolvimento.
+- Containerização do MySQL com Docker Compose para o ambiente de desenvolvimento;
 - Para testes rápidos dos endpoints, é possível utilizar arquivos de requisições HTTP dentro do projeto, facilitando a execução de chamadas GET, POST, PUT e DELETE diretamente pelo editor.
 
 
