@@ -99,17 +99,21 @@ cd express_bd
 npm install
 ```
 
-## 6.4 Configure as variáveis de ambiente:
 
-Copie o arquivo `.env.example` para `.env`:
+# 7. Configuração das Variáveis de Ambiente
+Crie um arquivo .env na raiz do projeto utilizando como referência o arquivo:
 
-```bash
-cp .env.example .env
-```
+`.env.example`  
 
-Configure os valores de ```DB_USER``` e ```DB_PASSWORD```.
+Exemplo:  
+DB_USER=usuario_do_banco_de_dados  
+DB_PASSWORD=senha_do_banco_de_dados    
 
-# 7. Execução do Projeto
+**Importante:**  senhas, tokens, chaves de API e outras informações sensíveis não devem ser armazenadas no repositório Git.
+
+O arquivo .env deve estar incluído no .gitignore.
+
+# 8. Execução do Projeto
 
 ## Banco de dados com Docker
 
@@ -140,7 +144,7 @@ http://localhost:3000
 ```
 
 
-# 8. Endpoints da API
+# 9. Endpoints da API
 
 | Método | Endpoint | Descrição |
 | --- | --- | --- |
@@ -152,7 +156,7 @@ http://localhost:3000
 | DELETE | `/alunos/:id` | Remove um aluno pelo ID |
 
 
-# 9. Exemplos de Requisição e Resposta
+# 10. Exemplos de Requisição e Resposta
 
 ## Exemplo de requisição: cadastro de aluno
 
@@ -192,7 +196,7 @@ GET /alunos
 ```
 
 
-# 10. Modelo de Dados
+# 11. Modelo de Dados
 
 A API trabalha com a entidade `Aluno`.
 
@@ -211,7 +215,7 @@ Aluno
 - `curso`: curso do aluno.
 
 
-# 11. Extras — Programação Web 2
+# 12. Extras — Programação Web 2
 
 - API REST desenvolvida com Express e Node.js;
 - Persistência de dados em MySQL para estudo de CRUD;
@@ -220,7 +224,7 @@ Aluno
 - Para testes rápidos dos endpoints, é possível utilizar arquivos de requisições HTTP dentro do projeto, facilitando a execução de chamadas GET, POST, PUT e DELETE diretamente pelo editor.
 
 
-# 12. Resposta - Exercício 10
+# 13. Resposta - Exercício 10
 Após compreender a diferença entre container e volume, execute:
 
 ```bash
@@ -244,14 +248,14 @@ Explique o resultado.
 A tabela e os dados foram apagados. O comando docker compose down -v remove os volumes que armazenam os dados. O banco também perde os dados que estavam guardados no volume, mas assim que o comando docker compose up -d é executado, o banco é recriado, porém como não existe mais o volume, ele não tem mais os dados que tinha antes.
 
 
-# 13. Autor
+# 14. Autor
 
 **Nome:** Lara Peddinghausen  
 **Turma:** ADS 2024.2N  
 **Unidade Curricular:** Programação Web 2
 
 
-# 14. Licença e Uso Acadêmico
+# 15. Licença e Uso Acadêmico
 
 Projeto desenvolvido para fins acadêmicos e de aprendizado na disciplina de Programação Web 2.
 
