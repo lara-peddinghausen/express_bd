@@ -1,7 +1,7 @@
 # API REST com Express
-**API REST para gestão de alunos**
+**API REST para gestão de alunos e cursos**
 
-API RESTful desenvolvida para gerenciar alunos em um banco de dados MySQL, permitindo cadastrar, consultar, atualizar e excluir registros por meio de endpoints HTTP.
+API RESTful desenvolvida para gerenciar alunos e cursos em um banco de dados MySQL, permitindo cadastrar, consultar, atualizar e excluir registros por meio de endpoints HTTP.
 
 
 # 1. Descrição
@@ -16,6 +16,12 @@ Esta API foi desenvolvida para controlar informações de alunos em um ambiente 
 - Consulta de aluno por ID;
 - Atualização de dados do aluno;
 - Exclusão de aluno por ID;
+- Cadastro de cursos;
+- Listagem de todos os cursos;
+- Consulta de curso por ID;
+- Atualização de dados do curso;
+- Exclusão de curso por ID;
+- Validação da existência do curso antes do cadastro de um aluno;
 
 
 # 3. Tecnologias Utilizadas
@@ -39,10 +45,15 @@ api-rest/
 │   │   └── pool.js
 │   ├── controllers/
 │   │   └── AlunoController.js
+│   │   └── CursoController.js
 │   ├── repositories/
 │   │   └── AlunoRepository.js
+│   │   └── CursoRepository.js
 │   ├── routes/
 │   │   └── alunos.routes.js
+│   │   └── cursos.routes.js
+│   ├── services/
+│   │   └── AlunoService.js
 │   ├── app.js
 │   └── server.js
 │
@@ -61,9 +72,13 @@ Descrição resumida:
 
 - `src/server.js` — testa a conexão com o MySQL e inicializa o servidor;
 - `src/app.js` — configura o Express e registra as rotas da aplicação;
-- `src/controllers/AlunoController.js` — recebe as requisições e define as respostas HTTP;
-- `src/repositories/AlunoRepository.js` — executa as operações de persistência no MySQL;
+- `src/controllers/AlunoController.js` — recebe as requisições de alunos e define as respostas HTTP;
+- `src/controllers/CursoController.js` — recebe as requisições de cursos e define as respostas HTTP;
+- `src/repositories/AlunoRepository.js` — executa as operações de persistência dos alunos no MySQL;
+- `src/repositories/CursoRepository.js` — executa as operações de persistência dos cursos no MySQL;
 - `src/routes/alunos.routes.js` — define as rotas CRUD de alunos;
+- `src/routes/cursos.routes.js` — define as rotas CRUD de cursos;
+- `src/services/AlunoService.js` — valida o curso antes de cadastrar um aluno;
 - `src/database/pool.js` — configura o pool de conexões com o banco de dados;
 - `bruno/` — contém requisições para testar os endpoints;
 - `docker-compose.yml` — configura o ambiente MySQL local;
@@ -154,6 +169,11 @@ http://localhost:3000
 | POST | `/alunos` | Cadastra um novo aluno |
 | PUT | `/alunos/:id` | Atualiza os dados de um aluno |
 | DELETE | `/alunos/:id` | Remove um aluno pelo ID |
+| GET | `/cursos` | Lista todos os cursos |
+| GET | `/cursos/:id` | Busca um curso pelo ID |
+| POST | `/cursos` | Cadastra um novo curso |
+| PUT | `/cursos/:id` | Atualiza os dados de um curso |
+| DELETE | `/cursos/:id` | Remove um curso pelo ID |
 
 
 # 10. Exemplos de Requisição e Resposta
@@ -198,21 +218,33 @@ GET /alunos
 
 # 11. Modelo de Dados
 
-A API trabalha com a entidade `Aluno`.
+A API trabalha com as entidades `Aluno` e `Curso`. 
 
 ```bash
 Aluno
 ├── id
 ├── nome
-└── curso
+└── curso_id
+```
+
+```bash
+Curso
+├── id
+└── nome
+
 ```
 
 
-### Estrutura da entidade
+### Estrutura das entidades
 
+Aluno:
 - `id`: identificador do aluno;
 - `nome`: nome do aluno;
-- `curso`: curso do aluno.
+- `curso_id`: curso do aluno.
+
+Curso:
+- `id`: identificador do aluno;
+- `nome`: nome do curso;
 
 
 # 12. Extras — Programação Web 2
